@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Viewer</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;color:#f3f6fb;font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(90vw 60vh at 85% -5%,#16305c,transparent 70%),radial-gradient(80vw 60vh at 0 95%,#0d4a55,transparent 70%),#05070c}
+form{width:min(420px,100%);padding:26px;border-radius:26px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);display:grid;gap:14px}
+h1{font-size:22px;margin:0}p{margin:0;color:#a9b4c6}p[role=alert]{color:#ffb4a8}
+input,button{font:inherit;width:100%;min-height:50px;border-radius:15px;border:1px solid rgba(255,255,255,.25);padding:0 16px}
+input{background:rgba(0,0,0,.35);color:#fff;direction:ltr;text-align:center}button{background:#5ac8fa;color:#04222f;font-weight:600;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #5ac8fa;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body>
+<p id="wait">بيفتح</p>
+<form id="f" hidden><h1>اكتب كلمة السر</h1><p>الصفحة دي مقفولة. كلمة السر عند اللي بعتلك اللينك.</p><input id="p" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="كلمة السر"><p id="e" role="alert" hidden></p><button>افتح</button></form>
+<script>{
+const M={"salt": "47IsjWK0mFwy3u8j22JJtQ==", "iter": 600000, "v": "e3b22c8d"},$=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
+let key;
+// files are AES-256-GCM: 12-byte IV, then ciphertext; the file name is authenticated too
+async function open_(name){const r=await fetch(name+'.bin?v='+M.v);if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
+ return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:enc.encode(name)},key,b.subarray(12)))}
+async function unlock(pw){pw=pw.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(M.salt),iterations:M.iter},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ const html=new TextDecoder().decode(await open_('0'));
+ // one file holds the image sheets of one series: 4-byte count, 4-byte sizes, then the WebP bytes
+ window.__pack=async n=>{const b=await open_(String(n)),v=new DataView(b.buffer,b.byteOffset),c=v.getUint32(0),out=[];let o=4+4*c;for(let i=0;i<c;i++){const l=v.getUint32(4+4*i);out.push(URL.createObjectURL(new Blob([b.subarray(o,o+l)],{type:'image/webp'})));o+=l}return out};
+ document.open();document.write(html);document.close()}
+function ask(msg){$('wait').hidden=true;$('f').hidden=false;$('e').hidden=!msg;$('e').textContent=msg||'';$('p').focus()}
+const why=e=>e.name==='OperationError'?'كلمة السر غلط. جرّب تاني.':'الصفحة ماتحمّلتش. اتأكد من النت وجرّب تاني.';
+$('f').onsubmit=async e=>{e.preventDefault();const p=$('p').value;$('f').hidden=true;$('wait').hidden=false;try{await unlock(p)}catch(x){ask(why(x))}};
+const h=decodeURIComponent(location.hash.slice(1));
+if(h)unlock(h).catch(x=>ask(x.name==='OperationError'?'المفتاح اللي في اللينك مش صح. اتأكد إنك نسخت اللينك كله.':why(x)));else ask();
+}</script></body></html>
