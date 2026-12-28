@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <title>Viewer</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
@@ -13,12 +14,20 @@ input{background:rgba(0,0,0,.35);color:#fff;direction:ltr;text-align:center}butt
 :focus-visible{outline:2px solid #5ac8fa;outline-offset:2px}[hidden]{display:none!important}
 </style></head><body>
 <p id="wait">بيفتح</p>
-<form id="f" hidden><h1>اكتب كلمة السر</h1><p>الصفحة دي مقفولة. كلمة السر عند اللي بعتلك اللينك.</p><input id="p" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="كلمة السر"><p id="e" role="alert" hidden></p><button>افتح</button></form>
+<form id="f" hidden><h1 id="h">اكتب كلمة السر</h1><p id="d">الصفحة دي مقفولة. كلمة السر عند اللي بعتلك اللينك.</p><input id="p" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="كلمة السر"><p id="e" role="alert" hidden></p><button id="b">افتح</button></form>
 <script>{
-const M={"salt": "le6p7k7Q7fqvDpG8Vk5lOQ==", "iter": 600000, "v": "65d6fec6"},$=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
+const M={"salt": "le6p7k7Q7fqvDpG8Vk5lOQ==", "iter": 600000, "v": "c2809b1b", "mb": 54, "f": {"0": "9b5fbb19ed", "1": "4c0787bc4c", "2": "72b9810e30", "3": "72df74235e", "4": "78f22eaaa3", "5": "5f554d1d3b", "6": "72afba04ae", "7": "7ce32bc9d7", "8": "e33e1f4fc7", "9": "e772e53210", "10": "2a162af28d", "11": "ccf1b5b1d9", "12": "5fa6526a78", "13": "3a28ee9191", "14": "12de8428ea", "15": "697b76d411", "16": "e189ba6712", "17": "cecaf6c537", "18": "a8a0793993", "19": "429a7f25a9", "20": "329c2548f7", "21": "8e1c579e8a", "22": "2771ca069a", "23": "8d1412deb3", "24": "a47538a0a6", "25": "da11890eca", "26": "a733b1b72e", "27": "3977af0e51", "28": "52c23aeb8a", "29": "db4bf34e2f", "30": "b4b36fe664", "31": "129027ec33", "32": "82f56e8cda", "33": "914e3fb8f0", "34": "a36bc239cb", "35": "24cd21d812", "36": "fbef76f7cb", "37": "d6738231eb", "38": "d9d8fc91b2", "39": "6989b750b0", "40": "4a2341642e", "41": "8bdacbf858", "42": "000661cc38", "43": "2291cf5e38", "44": "2c5a5eeeb7", "45": "1244e39a30", "46": "7efadffd98", "47": "2fe1f3d6a5", "48": "9e08d7fcfc", "49": "cc9182b5cc", "50": "1f257eb23f", "51": "a8b4b80a45", "52": "d468d4d74c", "53": "868d1ee6a6", "54": "9ebcef1725", "55": "f024876c80", "56": "4abff97888", "57": "7f2ded3f55", "58": "06d99158d9", "59": "6e48fa703f", "60": "447303e7ef", "61": "fb17d87203", "62": "b69360fefa", "63": "f9257f5185", "64": "eb52e47575", "65": "010633307b", "66": "7123ce2bf2", "67": "03175c5cfd", "68": "ad58bbced0", "69": "c344ae2782", "70": "2953b64055", "71": "4c0a54743f", "72": "eff4c6cb5c", "73": "a3ed0fe249", "74": "90ff5ed699", "75": "581ddd2e47", "76": "f610de8755", "77": "cc90f5e45a", "78": "bdbf424e2c", "79": "29f9e9b333", "80": "303de6f363", "81": "602ea78ddb", "82": "540c893377", "83": "1a06b7791b", "84": "037b690de2", "85": "75d260ac93", "86": "6ec0ad831e", "87": "27f316dc1f", "88": "f7ec5b1971", "89": "7b86b6ea92", "90": "a9a795c7df", "91": "952f2f6011", "92": "c1e9bc3802", "94": "4112f5d49b", "95": "b2a83b3d08", "96": "1141af0603", "98": "c5cdd739a4", "102": "ba67965a53", "103": "0dda9eda32", "104": "1bbea6851b", "105": "ca1df6cca7", "106": "01d59f28c5", "107": "76499c9d07"}},$=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),enc=new TextEncoder();
+const base=location.href.split(/[?#]/)[0].replace(/[^/]*$/,''),url=n=>base+n+'.bin?h='+M.f[n],C='scans-1',LK='lang:'+new URL(base).pathname,KK='key:'+new URL(base).pathname;
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}return null};
+// language: a link with ?l=de (or ?l=ar) sets it; after that the choice made in the page's settings counts
+const q=new URLSearchParams(location.search).get('l');if(q==='de'||q==='ar')ls(LK,q);
+const de=ls(LK)==='de',T=de?{w:'Wird geöffnet',h:'Passwort eingeben',d:'Diese Seite ist gesperrt. Das Passwort hat die Person, die den Link geschickt hat.',b:'Öffnen',bad:'Falsches Passwort. Bitte noch einmal versuchen.',net:'Die Seite wurde nicht geladen. Internetverbindung prüfen und noch einmal versuchen.',key:'Der Schlüssel im Link stimmt nicht. Bitte prüfen, ob der ganze Link kopiert wurde.'}
+ :{w:'بيفتح',h:'اكتب كلمة السر',d:'الصفحة دي مقفولة. كلمة السر عند اللي بعتلك اللينك.',b:'افتح',bad:'كلمة السر غلط. جرّب تاني.',net:'الصفحة ماتحمّلتش. اتأكد من النت وجرّب تاني.',key:'المفتاح اللي في اللينك مش صح. اتأكد إنك نسخت اللينك كله.'};
+if(de){document.documentElement.lang='de';document.documentElement.dir='ltr'}$('wait').textContent=T.w;$('h').textContent=T.h;$('d').textContent=T.d;$('b').textContent=T.b;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let key;
 // files are AES-256-GCM: 12-byte IV, then ciphertext; the file name is authenticated too
-async function open_(name){const r=await fetch(name+'.bin?v='+M.v);if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
+async function open_(name){const r=await fetch(url(name));if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:enc.encode(name)},key,b.subarray(12)))}
 async function unlock(pw){pw=pw.toLowerCase().replace(/[^a-z0-9]/g,'');
  const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
@@ -26,10 +35,24 @@ async function unlock(pw){pw=pw.toLowerCase().replace(/[^a-z0-9]/g,'');
  const html=new TextDecoder().decode(await open_('0'));
  // one file holds the image sheets of one series: 4-byte count, 4-byte sizes, then the WebP bytes
  window.__pack=async n=>{const b=await open_(String(n)),v=new DataView(b.buffer,b.byteOffset),c=v.getUint32(0),out=[];let o=4+4*c;for(let i=0;i<c;i++){const l=v.getUint32(4+4*i);out.push(URL.createObjectURL(new Blob([b.subarray(o,o+l)],{type:'image/webp'})));o+=l}return out};
+ // keeping a copy on this device, for use without a connection. The files stay encrypted; the key is kept beside them only once the person asks for the copy
+ const all=Object.keys(M.f).map(url);
+ window.__off=self.isSecureContext&&self.caches&&'serviceWorker' in navigator?{total:all.length,mb:M.mb,lang:ls(LK)||'ar',setLang:v=>ls(LK,v),
+  was:()=>!!ls(KK),
+  have:async()=>{const c=await caches.open(C);let k=0;for(const u of all)if(await c.match(u))k++;return k},
+  save:async cb=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+   const c=await caches.open(C),todo=all.slice();let done=0;
+   const one=async()=>{for(;;){const u=todo.shift();if(!u)return;if(!await c.match(u)){const r=await fetch(u,{cache:'no-store'});if(r.status===404)throw new Error('old');if(!r.ok)throw new Error('net');await c.put(u,r)}cb(++done,all.length)}};
+   await Promise.all([one(),one(),one()]);
+   // this version is complete: its start page becomes the one used without a connection, and files of older versions go
+   const p=await(await fetch(base+'?'+Date.now(),{cache:'no-store'})).text();if(!p.includes('"'+M.v+'"'))throw new Error('old');
+   await c.put(base+'__ok',new Response(p,{headers:{'content-type':'text/html; charset=utf-8'}}));ls(KK,pw);
+   for(const k of await c.keys())if(/\.bin\?/.test(k.url)&&!all.includes(k.url))await c.delete(k)},
+  drop:async()=>{ls(KK,null);await caches.delete(C)}}:null;
  document.open();document.write(html);document.close()}
 function ask(msg){$('wait').hidden=true;$('f').hidden=false;$('e').hidden=!msg;$('e').textContent=msg||'';$('p').focus()}
-const why=e=>e.name==='OperationError'?'كلمة السر غلط. جرّب تاني.':'الصفحة ماتحمّلتش. اتأكد من النت وجرّب تاني.';
+const why=e=>e.name==='OperationError'?T.bad:T.net;
 $('f').onsubmit=async e=>{e.preventDefault();const p=$('p').value;$('f').hidden=true;$('wait').hidden=false;try{await unlock(p)}catch(x){ask(why(x))}};
-const h=decodeURIComponent(location.hash.slice(1));
-if(h)unlock(h).catch(x=>ask(x.name==='OperationError'?'المفتاح اللي في اللينك مش صح. اتأكد إنك نسخت اللينك كله.':why(x)));else ask();
+const h=decodeURIComponent(location.hash.slice(1))||ls(KK)||'';
+if(h)unlock(h).catch(x=>ask(x.name==='OperationError'?T.key:why(x)));else ask();
 }</script></body></html>
